@@ -1,0 +1,1944 @@
+!doctype html
+html lang=en
+head
+  meta charset=utf-8
+  meta name=viewport content=width=device-width, initial-scale=1, viewport-fit=cover
+  titleFamily Vacation Log &amp; Reeltitle
+  style
+    root {
+      --bg #faf8f5;
+      --surface #ffffff;
+      --surface-alt #f3efe8;
+      --border #e5dfd5;
+      --ink #1e293b;
+      --muted #64748b;
+      --brand #0f766e;
+      --brand-hover #0d5e58;
+      --brand-ink #ffffff;
+      --accent #e05d44;
+      --accent-soft #fef2ef;
+      --cinema #0f172a;
+      --radius 14px;
+      --radius-sm 10px;
+      --shadow 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --space-1 4px;
+      --space-2 8px;
+      --space-3 12px;
+      --space-4 16px;
+      --space-6 24px;
+      --space-8 32px;
+      --font -apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+     { box-sizing border-box; }
+
+    body {
+      margin 0;
+      font-family var(--font);
+      color var(--ink);
+      background var(--bg);
+      line-height 1.5;
+      -webkit-font-smoothing antialiased;
+    }
+
+    button, input, textarea, select {
+      font inherit;
+      color inherit;
+    }
+
+     Shell 
+    .app-header {
+      background var(--surface);
+      border-bottom 1px solid var(--border);
+      position sticky;
+      top 0;
+      z-index 20;
+    }
+
+    .header-inner {
+      max-width 1100px;
+      margin 0 auto;
+      padding var(--space-3) var(--space-4);
+      display flex;
+      flex-wrap wrap;
+      align-items center;
+      justify-content space-between;
+      gap var(--space-3);
+    }
+
+    .brand-group {
+      display flex;
+      align-items center;
+      gap var(--space-3);
+      min-width 0;
+    }
+
+    .brand-icon {
+      width 38px;
+      height 38px;
+      border-radius 10px;
+      background var(--brand);
+      color var(--brand-ink);
+      display grid;
+      place-items center;
+      flex-shrink 0;
+    }
+
+    .trip-title-wrap {
+      display flex;
+      flex-direction column;
+      min-width 0;
+    }
+
+    .trip-title-input {
+      border 1px solid transparent;
+      background transparent;
+      font-size 1.15rem;
+      font-weight 700;
+      padding 2px 6px;
+      margin -2px -6px;
+      border-radius 6px;
+      width 100%;
+      max-width 280px;
+      text-overflow ellipsis;
+    }
+
+    .trip-title-inputhover {
+      border-color var(--border);
+      background var(--bg);
+    }
+
+    .trip-title-inputfocus {
+      outline none;
+      border-color var(--brand);
+      background var(--surface);
+    }
+
+    .trip-subtitle {
+      font-size 0.78rem;
+      color var(--muted);
+    }
+
+     Tabs 
+    .nav-tabs {
+      display flex;
+      background var(--surface-alt);
+      padding 4px;
+      border-radius 10px;
+      gap 4px;
+    }
+
+    .nav-tab {
+      border none;
+      background transparent;
+      padding 8px 14px;
+      border-radius 8px;
+      font-size 0.9rem;
+      font-weight 600;
+      color var(--muted);
+      cursor pointer;
+      display inline-flex;
+      align-items center;
+      gap 6px;
+      transition background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tabhover {
+      color var(--ink);
+    }
+
+    .nav-tab[aria-selected=true] {
+      background var(--surface);
+      color var(--brand);
+      box-shadow 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .nav-tabfocus-visible,
+    .btnfocus-visible,
+    inputfocus-visible,
+    textareafocus-visible,
+    selectfocus-visible {
+      outline 2px solid var(--brand);
+      outline-offset 2px;
+    }
+
+     Main Container 
+    .container {
+      max-width 1100px;
+      margin 0 auto;
+      padding var(--space-4);
+    }
+
+    @media (min-width 768px) {
+      .container {
+        padding var(--space-6);
+      }
+    }
+
+    .view-panel[hidden] {
+      display none;
+    }
+
+     Cards & Buttons 
+    .card {
+      background var(--surface);
+      border 1px solid var(--border);
+      border-radius var(--radius);
+      box-shadow var(--shadow);
+      padding var(--space-4);
+    }
+
+    @media (min-width 768px) {
+      .card {
+        padding var(--space-6);
+      }
+    }
+
+    .btn {
+      display inline-flex;
+      align-items center;
+      justify-content center;
+      gap 8px;
+      padding 11px 18px;
+      border-radius var(--radius-sm);
+      border 1px solid transparent;
+      font-weight 600;
+      font-size 0.95rem;
+      cursor pointer;
+      transition background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      text-decoration none;
+      min-height 44px;
+    }
+
+    .btnactivenot(disabled) {
+      transform scale(0.98);
+    }
+
+    .btndisabled {
+      opacity 0.55;
+      cursor not-allowed;
+    }
+
+    .btn-primary {
+      background var(--brand);
+      color var(--brand-ink);
+    }
+
+    .btn-primaryhovernot(disabled) {
+      background var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background var(--surface);
+      color var(--ink);
+      border-color var(--border);
+    }
+
+    .btn-secondaryhovernot(disabled) {
+      background var(--surface-alt);
+    }
+
+    .btn-accent {
+      background var(--accent);
+      color #ffffff;
+    }
+
+    .btn-accenthovernot(disabled) {
+      background #c94c35;
+    }
+
+    .btn-sm {
+      padding 6px 12px;
+      font-size 0.85rem;
+      min-height 36px;
+      border-radius 8px;
+    }
+
+     Log Form 
+    .log-layout {
+      display grid;
+      grid-template-columns 1fr;
+      gap var(--space-6);
+    }
+
+    @media (min-width 900px) {
+      .log-layout {
+        grid-template-columns 380px 1fr;
+        align-items start;
+      }
+      .composer-card {
+        position sticky;
+        top 84px;
+      }
+    }
+
+    .section-title {
+      margin 0 0 var(--space-4) 0;
+      font-size 1.15rem;
+      font-weight 700;
+    }
+
+    .field {
+      margin-bottom var(--space-4);
+    }
+
+    .field label {
+      display block;
+      font-size 0.875rem;
+      font-weight 600;
+      margin-bottom var(--space-1);
+      color var(--ink);
+    }
+
+    .input, .textarea, .select {
+      width 100%;
+      padding 10px 12px;
+      border 1px solid var(--border);
+      border-radius var(--radius-sm);
+      background var(--surface);
+      font-size 1rem;  =16px prevents iOS zoom on focus 
+      transition border-color 0.15s ease;
+    }
+
+    .inputfocus, .textareafocus, .selectfocus {
+      outline none;
+      border-color var(--brand);
+    }
+
+    .textarea {
+      resize vertical;
+      min-height 88px;
+    }
+
+     Photo Drop  Picker 
+    .photo-picker {
+      border 2px dashed var(--border);
+      border-radius var(--radius-sm);
+      background var(--bg);
+      padding var(--space-4);
+      text-align center;
+      cursor pointer;
+      transition border-color 0.15s ease, background 0.15s ease;
+      display flex;
+      flex-direction column;
+      align-items center;
+      gap var(--space-2);
+    }
+
+    .photo-pickerhover {
+      border-color var(--brand);
+      background #f0f9f8;
+    }
+
+    .photo-picker input[type=file] {
+      position absolute;
+      width 1px;
+      height 1px;
+      opacity 0;
+      overflow hidden;
+    }
+
+    .photo-picker-title {
+      font-weight 600;
+      font-size 0.95rem;
+      color var(--brand);
+    }
+
+    .photo-picker-hint {
+      font-size 0.8rem;
+      color var(--muted);
+    }
+
+    .preview-strip {
+      display grid;
+      grid-template-columns repeat(auto-fill, minmax(76px, 1fr));
+      gap var(--space-2);
+      margin-top var(--space-3);
+    }
+
+    .preview-thumb {
+      position relative;
+      aspect-ratio 1;
+      border-radius 8px;
+      overflow hidden;
+      border 1px solid var(--border);
+      background var(--surface-alt);
+    }
+
+    .preview-thumb img {
+      width 100%;
+      height 100%;
+      object-fit cover;
+      display block;
+    }
+
+    .preview-remove {
+      position absolute;
+      top 4px;
+      right 4px;
+      width 24px;
+      height 24px;
+      border-radius 999px;
+      border none;
+      background rgba(15, 23, 42, 0.75);
+      color #fff;
+      font-size 0.8rem;
+      line-height 1;
+      cursor pointer;
+      display grid;
+      place-items center;
+    }
+
+    .chip-row {
+      display flex;
+      flex-wrap wrap;
+      gap 6px;
+      margin-top var(--space-2);
+    }
+
+    .chip {
+      border 1px solid var(--border);
+      background var(--bg);
+      padding 4px 10px;
+      border-radius 999px;
+      font-size 0.8rem;
+      font-weight 500;
+      cursor pointer;
+    }
+
+    .chiphover {
+      border-color var(--brand);
+      color var(--brand);
+    }
+
+    .form-error {
+      background var(--accent-soft);
+      color #b91c1c;
+      border 1px solid #fecaca;
+      border-radius 8px;
+      padding 10px 12px;
+      font-size 0.875rem;
+      margin-bottom var(--space-3);
+    }
+
+     Memories Feed 
+    .feed-grid {
+      display grid;
+      grid-template-columns 1fr;
+      gap var(--space-4);
+    }
+
+    @media (min-width 600px) {
+      .feed-grid {
+        grid-template-columns repeat(auto-fill, minmax(270px, 1fr));
+      }
+    }
+
+    .memory-card {
+      background var(--surface);
+      border 1px solid var(--border);
+      border-radius var(--radius);
+      box-shadow var(--shadow);
+      overflow hidden;
+      display flex;
+      flex-direction column;
+    }
+
+    .memory-photo {
+      width 100%;
+      aspect-ratio 4  3;
+      object-fit cover;
+      background var(--surface-alt);
+      display block;
+    }
+
+    .memory-body {
+      padding var(--space-4);
+      display flex;
+      flex-direction column;
+      gap var(--space-2);
+      flex 1;
+    }
+
+    .memory-meta {
+      display flex;
+      align-items center;
+      justify-content space-between;
+      gap var(--space-2);
+      font-size 0.8rem;
+      color var(--muted);
+    }
+
+    .memory-author {
+      font-weight 700;
+      color var(--brand);
+    }
+
+    .memory-text {
+      margin 0;
+      font-size 0.95rem;
+      color var(--ink);
+      white-space pre-wrap;
+      word-break break-word;
+    }
+
+    .memory-actions {
+      margin-top auto;
+      padding-top var(--space-2);
+      display flex;
+      justify-content flex-end;
+      gap var(--space-2);
+    }
+
+     Empty State 
+    .empty-state {
+      background var(--surface);
+      border 1px dashed var(--border);
+      border-radius var(--radius);
+      padding var(--space-8) var(--space-4);
+      text-align center;
+      color var(--muted);
+    }
+
+    .empty-icon {
+      width 48px;
+      height 48px;
+      margin 0 auto var(--space-3);
+      border-radius 12px;
+      background var(--surface-alt);
+      color var(--brand);
+      display grid;
+      place-items center;
+    }
+
+    .empty-state h3 {
+      margin 0 0 var(--space-1);
+      color var(--ink);
+      font-size 1.05rem;
+    }
+
+    .empty-state p {
+      margin 0 auto;
+      max-width 360px;
+      font-size 0.9rem;
+    }
+
+     Reel  Movie View 
+    .reel-layout {
+      display grid;
+      grid-template-columns 1fr;
+      gap var(--space-6);
+    }
+
+    .cinema-card {
+      background var(--cinema);
+      color #f8fafc;
+      border-radius var(--radius);
+      overflow hidden;
+      box-shadow 0 12px 32px rgba(15, 23, 42, 0.22);
+    }
+
+    .cinema-stage {
+      position relative;
+      width 100%;
+      aspect-ratio 16  9;
+      background #020617;
+      overflow hidden;
+      display flex;
+      align-items center;
+      justify-content center;
+    }
+
+    .cinema-card.is-tv-fullscreen {
+      position fixed;
+      inset 0;
+      z-index 100;
+      border-radius 0;
+      display flex;
+      flex-direction column;
+      background #000;
+    }
+
+    .cinema-card.is-tv-fullscreen .cinema-stage {
+      flex 1;
+      aspect-ratio auto;
+    }
+
+    .slide-layer {
+      position absolute;
+      inset 0;
+      display flex;
+      align-items center;
+      justify-content center;
+      opacity 0;
+      transition opacity 0.7s ease;
+    }
+
+    .slide-layer.active {
+      opacity 1;
+    }
+
+    .slide-img {
+      width 100%;
+      height 100%;
+      object-fit cover;
+      transform scale(1);
+    }
+
+    .slide-layer.active.ken-burns .slide-img {
+      animation kenBurns 8s ease-out forwards;
+    }
+
+    @keyframes kenBurns {
+      0% { transform scale(1) translate3d(0, 0, 0); }
+      100% { transform scale(1.08) translate3d(-1%, -1%, 0); }
+    }
+
+    .slide-scrim {
+      position absolute;
+      inset 0;
+      background linear-gradient(to top, rgba(2, 6, 23, 0.88) 0%, rgba(2, 6, 23, 0.25) 45%, rgba(2, 6, 23, 0.05) 100%);
+      pointer-events none;
+    }
+
+    .slide-caption {
+      position absolute;
+      left 0;
+      right 0;
+      bottom 0;
+      padding var(--space-4) var(--space-6);
+      color #ffffff;
+      z-index 2;
+    }
+
+    @media (min-width 768px) {
+      .slide-caption {
+        padding var(--space-6) var(--space-8);
+      }
+    }
+
+    .slide-meta {
+      font-size 0.85rem;
+      font-weight 600;
+      color #5eead4;
+      margin-bottom 4px;
+      letter-spacing 0.02em;
+    }
+
+    .slide-text {
+      font-size clamp(1rem, 2.5vw, 1.5rem);
+      font-weight 600;
+      line-height 1.35;
+      margin 0;
+      text-shadow 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .title-card-overlay {
+      text-align center;
+      padding var(--space-6);
+      max-width 640px;
+      z-index 2;
+    }
+
+    .title-card-overlay h2 {
+      margin 0 0 var(--space-2);
+      font-size clamp(1.5rem, 4vw, 2.75rem);
+      color #ffffff;
+    }
+
+    .title-card-overlay p {
+      margin 0;
+      color #cbd5e1;
+      font-size clamp(0.95rem, 2vw, 1.2rem);
+    }
+
+    .cinema-controls {
+      padding var(--space-3) var(--space-4);
+      background #1e293b;
+      display flex;
+      flex-direction column;
+      gap var(--space-3);
+    }
+
+    .progress-track {
+      width 100%;
+      height 5px;
+      background rgba(255, 255, 255, 0.16);
+      border-radius 999px;
+      overflow hidden;
+    }
+
+    .progress-fill {
+      height 100%;
+      background #2dd4bf;
+      width 0%;
+      transition width 0.25s linear;
+    }
+
+    .controls-row {
+      display flex;
+      flex-wrap wrap;
+      align-items center;
+      justify-content space-between;
+      gap var(--space-2);
+    }
+
+    .controls-group {
+      display flex;
+      align-items center;
+      gap var(--space-2);
+    }
+
+    .cinema-btn {
+      background rgba(255, 255, 255, 0.1);
+      color #ffffff;
+      border 1px solid rgba(255, 255, 255, 0.15);
+      border-radius 8px;
+      padding 8px 12px;
+      font-size 0.875rem;
+      font-weight 600;
+      cursor pointer;
+      display inline-flex;
+      align-items center;
+      gap 6px;
+      min-height 38px;
+    }
+
+    .cinema-btnhover {
+      background rgba(255, 255, 255, 0.2);
+    }
+
+    .cinema-btn.primary {
+      background var(--brand);
+      border-color var(--brand);
+    }
+
+    .cinema-btn.primaryhover {
+      background var(--brand-hover);
+    }
+
+    .slide-indicator {
+      font-size 0.85rem;
+      color #cbd5e1;
+      font-variant-numeric tabular-nums;
+    }
+
+     Modify & Share Grid 
+    .reel-tools-grid {
+      display grid;
+      grid-template-columns 1fr;
+      gap var(--space-6);
+    }
+
+    @media (min-width 900px) {
+      .reel-tools-grid {
+        grid-template-columns 1fr 340px;
+        align-items start;
+      }
+    }
+
+    .curate-list {
+      display flex;
+      flex-direction column;
+      gap var(--space-2);
+    }
+
+    .curate-item {
+      display flex;
+      align-items center;
+      gap var(--space-3);
+      padding var(--space-2) var(--space-3);
+      border 1px solid var(--border);
+      border-radius var(--radius-sm);
+      background var(--bg);
+    }
+
+    .curate-item.excluded {
+      opacity 0.55;
+    }
+
+    .curate-thumb {
+      width 52px;
+      height 52px;
+      border-radius 8px;
+      object-fit cover;
+      background var(--surface-alt);
+      flex-shrink 0;
+      display grid;
+      place-items center;
+      font-size 0.75rem;
+      color var(--muted);
+    }
+
+    .curate-info {
+      flex 1;
+      min-width 0;
+    }
+
+    .curate-caption-input {
+      width 100%;
+      border 1px solid transparent;
+      background transparent;
+      font-size 0.9rem;
+      font-weight 500;
+      padding 4px 6px;
+      border-radius 6px;
+    }
+
+    .curate-caption-inputhover,
+    .curate-caption-inputfocus {
+      background var(--surface);
+      border-color var(--border);
+      outline none;
+    }
+
+    .curate-sub {
+      font-size 0.78rem;
+      color var(--muted);
+      padding-left 6px;
+    }
+
+    .curate-order-btns {
+      display flex;
+      gap 4px;
+    }
+
+    .icon-btn {
+      width 32px;
+      height 32px;
+      border-radius 6px;
+      border 1px solid var(--border);
+      background var(--surface);
+      cursor pointer;
+      display grid;
+      place-items center;
+      font-size 0.85rem;
+    }
+
+    .icon-btnhovernot(disabled) {
+      background var(--surface-alt);
+    }
+
+    .icon-btndisabled {
+      opacity 0.35;
+      cursor not-allowed;
+    }
+
+    .share-actions {
+      display flex;
+      flex-direction column;
+      gap var(--space-3);
+    }
+
+    .helper-note {
+      font-size 0.82rem;
+      color var(--muted);
+      margin 0;
+    }
+
+    .export-status {
+      font-size 0.85rem;
+      padding 10px 12px;
+      border-radius 8px;
+      background var(--surface-alt);
+      color var(--ink);
+    }
+
+    .sr-only {
+      position absolute;
+      width 1px;
+      height 1px;
+      padding 0;
+      margin -1px;
+      overflow hidden;
+      clip rect(0, 0, 0, 0);
+      border 0;
+    }
+  style
+head
+body
+  header class=app-header
+    div class=header-inner
+      div class=brand-group
+        div class=brand-icon aria-hidden=true
+          svg width=20 height=20 viewBox=0 0 24 24 fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round
+            path d=M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zpath
+            circle cx=12 cy=13 r=4circle
+          svg
+        div
+        div class=trip-title-wrap
+          label for=tripTitleInput class=sr-onlyTrip Titlelabel
+          input id=tripTitleInput class=trip-title-input type=text value=Family Vacation maxlength=60 aria-label=Trip Title
+          span class=trip-subtitleTap title to rename your tripspan
+        div
+      div
+
+      nav class=nav-tabs role=tablist aria-label=App Views
+        button id=tabLog class=nav-tab role=tab aria-selected=true aria-controls=panelLog type=button
+          Log Memories
+        button
+        button id=tabReel class=nav-tab role=tab aria-selected=false aria-controls=panelReel type=button
+          Movie Reel
+        button
+      nav
+    div
+  header
+
+  main class=container
+    !-- LOG MEMORIES VIEW --
+    section id=panelLog class=view-panel role=tabpanel aria-labelledby=tabLog
+      div class=log-layout
+        div class=card composer-card
+          h2 class=section-titleAdd a Trip Momenth2
+          form id=memoryForm novalidate
+            div class=field
+              label for=photoInputPhotoslabel
+              label class=photo-picker for=photoInput
+                input id=photoInput type=file accept=image multiple
+                span class=photo-picker-titleTap to pick photos or take onespan
+                span class=photo-picker-hintWorks right from your iPhone Camera Rollspan
+              label
+              div id=previewStrip class=preview-strip hiddendiv
+            div
+
+            div class=field
+              label for=authorInputWho's postinglabel
+              input id=authorInput class=input type=text placeholder=e.g. Sam, Maya, Mom maxlength=32
+              div id=authorChips class=chip-row hiddendiv
+            div
+
+            div class=field
+              label for=highlightInputHighlight or captionlabel
+              textarea id=highlightInput class=textarea placeholder=What happened What was the best part maxlength=300textarea
+            div
+
+            div class=field
+              label for=dateInputDatelabel
+              input id=dateInput class=input type=date
+            div
+
+            div id=formError class=form-error hiddendiv
+
+            button id=submitBtn class=btn btn-primary type=submit style=width 100%;
+              Save Memory
+            button
+          form
+        div
+
+        div
+          div id=feedEmpty class=empty-state
+            div class=empty-icon aria-hidden=true
+              svg width=24 height=24 viewBox=0 0 24 24 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round
+                rect x=3 y=3 width=18 height=18 rx=2 ry=2rect
+                circle cx=8.5 cy=8.5 r=1.5circle
+                polyline points=21 15 16 10 5 21polyline
+              svg
+            div
+            h3No memories logged yeth3
+            pSnap a picture and write a quick highlight to start building your family vacation movie.p
+          div
+          div id=feedGrid class=feed-grid hiddendiv
+        div
+      div
+    section
+
+    !-- MOVIE REEL VIEW --
+    section id=panelReel class=view-panel role=tabpanel aria-labelledby=tabReel hidden
+      div id=reelEmpty class=empty-state
+        div class=empty-icon aria-hidden=true
+          svg width=24 height=24 viewBox=0 0 24 24 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round
+            polygon points=5 3 19 12 5 21 5 3polygon
+          svg
+        div
+        h3Your reel is waiting for memoriesh3
+        pOnce kids log photos and highlights in Log Memories, your movie reel will be auto-generated here.p
+        div style=margin-top 16px;
+          button id=goToLogBtn class=btn btn-primary btn-sm type=buttonLog First Memorybutton
+        div
+      div
+
+      div id=reelContent class=reel-layout hidden
+        div id=cinemaCard class=cinema-card
+          div id=cinemaStage class=cinema-stagediv
+          div class=cinema-controls
+            div class=progress-track
+              div id=progressFill class=progress-filldiv
+            div
+            div class=controls-row
+              div class=controls-group
+                button id=playPauseBtn class=cinema-btn primary type=buttonPlay Moviebutton
+                button id=prevSlideBtn class=cinema-btn type=button aria-label=Previous slidePrevbutton
+                button id=nextSlideBtn class=cinema-btn type=button aria-label=Next slideNextbutton
+                span id=slideIndicator class=slide-indicator1  1span
+              div
+              div class=controls-group
+                button id=musicToggleBtn class=cinema-btn type=button aria-pressed=trueMusic Onbutton
+                button id=tvModeBtn class=cinema-btn type=buttonTV  Fullscreenbutton
+              div
+            div
+          div
+        div
+
+        div class=reel-tools-grid
+          div class=card
+            div style=display flex; align-items center; justify-content space-between; gap 12px; margin-bottom 16px; flex-wrap wrap;
+              h2 class=section-title style=margin 0;Modify Reelh2
+              button id=resetOrderBtn class=btn btn-secondary btn-sm type=buttonReset Auto Orderbutton
+            div
+            p class=helper-note style=margin-bottom 16px;
+              Uncheck moments to hide them, use arrows to reorder, or click a caption to tweak it for the movie.
+            p
+            div id=curateList class=curate-listdiv
+          div
+
+          div class=card
+            h2 class=section-titleReel Settings &amp; Shareh2
+            div class=field
+              label for=slideDurationSelectSlide Speedlabel
+              select id=slideDurationSelect class=select
+                option value=3500Fast (3.5s per moment)option
+                option value=5000 selectedBalanced (5s per moment)option
+                option value=7500Relaxed (7.5s per moment)option
+              select
+            div
+
+            div class=field
+              label for=transitionSelectMotion Stylelabel
+              select id=transitionSelect class=select
+                option value=ken-burns selectedSmooth Zoom (Ken Burns)option
+                option value=fadeClassic Crossfadeoption
+              select
+            div
+
+            div class=share-actions
+              button id=exportVideoBtn class=btn btn-accent type=button
+                Download Movie Video
+              button
+              button id=copyRecapBtn class=btn btn-secondary type=button
+                Copy Highlights for Group Text
+              button
+              div id=exportStatus class=export-status hiddendiv
+              p class=helper-note
+                For TV casting, tap strongTV  Fullscreenstrong above and use AirPlay  Screen Mirroring from your iPhone.
+              p
+            div
+          div
+        div
+      div
+    section
+  main
+
+  script
+    (function () {
+      const STORAGE_KEY = 'family_vacation_log_v1';
+
+       State
+      let state = {
+        tripTitle 'Family Vacation',
+        memories [],  { id, author, highlight, date, photos [dataUrl], createdAt, included, customCaption }
+        slideDuration 5000,
+        transition 'ken-burns',
+        musicEnabled true
+      };
+
+      let pendingPhotos = [];
+      let pendingDeleteId = null;
+
+       Reel playback state
+      let currentSlideIdx = 0;
+      let isPlaying = false;
+      let slideTimer = null;
+      let progressTimer = null;
+      let slideStartTime = 0;
+      let isTvFullscreen = false;
+
+       Web Audio state
+      let audioCtx = null;
+      let musicInterval = null;
+      let noteStep = 0;
+
+       DOM refs
+      const tripTitleInput = document.getElementById('tripTitleInput');
+      const tabLog = document.getElementById('tabLog');
+      const tabReel = document.getElementById('tabReel');
+      const panelLog = document.getElementById('panelLog');
+      const panelReel = document.getElementById('panelReel');
+
+      const memoryForm = document.getElementById('memoryForm');
+      const photoInput = document.getElementById('photoInput');
+      const previewStrip = document.getElementById('previewStrip');
+      const authorInput = document.getElementById('authorInput');
+      const authorChips = document.getElementById('authorChips');
+      const highlightInput = document.getElementById('highlightInput');
+      const dateInput = document.getElementById('dateInput');
+      const formError = document.getElementById('formError');
+      const submitBtn = document.getElementById('submitBtn');
+
+      const feedEmpty = document.getElementById('feedEmpty');
+      const feedGrid = document.getElementById('feedGrid');
+
+      const reelEmpty = document.getElementById('reelEmpty');
+      const reelContent = document.getElementById('reelContent');
+      const goToLogBtn = document.getElementById('goToLogBtn');
+      const cinemaCard = document.getElementById('cinemaCard');
+      const cinemaStage = document.getElementById('cinemaStage');
+      const progressFill = document.getElementById('progressFill');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const prevSlideBtn = document.getElementById('prevSlideBtn');
+      const nextSlideBtn = document.getElementById('nextSlideBtn');
+      const slideIndicator = document.getElementById('slideIndicator');
+      const musicToggleBtn = document.getElementById('musicToggleBtn');
+      const tvModeBtn = document.getElementById('tvModeBtn');
+
+      const curateList = document.getElementById('curateList');
+      const resetOrderBtn = document.getElementById('resetOrderBtn');
+      const slideDurationSelect = document.getElementById('slideDurationSelect');
+      const transitionSelect = document.getElementById('transitionSelect');
+      const exportVideoBtn = document.getElementById('exportVideoBtn');
+      const copyRecapBtn = document.getElementById('copyRecapBtn');
+      const exportStatus = document.getElementById('exportStatus');
+
+       Helpers
+      function todayISO() {
+        const d = new Date();
+        const pad = (n) = String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+
+      function formatDisplayDate(iso) {
+        if (!iso) return '';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return d.toLocaleDateString(undefined, { month 'short', day 'numeric', year 'numeric' });
+      }
+
+      function saveBestEffort() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+           Ignore quota or sandbox storage errors; state remains in memory
+        }
+      }
+
+      function loadBestEffort() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.tripTitle = parsed.tripTitle  'Family Vacation';
+              state.memories = Array.isArray(parsed.memories)  parsed.memories  [];
+              state.slideDuration = Number(parsed.slideDuration)  5000;
+              state.transition = parsed.transition  'ken-burns';
+              state.musicEnabled = parsed.musicEnabled !== false;
+            }
+          }
+        } catch (e) {
+           Ignore
+        }
+      }
+
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) = {
+          const reader = new FileReader();
+          reader.onerror = () = reject(new Error('Could not read file'));
+          reader.onload = () = {
+            const img = new Image();
+            img.onerror = () = reject(new Error('Invalid image'));
+            img.onload = () = {
+              const MAX = 1200;
+              let w = img.width;
+              let h = img.height;
+              if (w  MAX  h  MAX) {
+                if (w = h) {
+                  h = Math.round((h  MAX)  w);
+                  w = MAX;
+                } else {
+                  w = Math.round((w  MAX)  h);
+                  h = MAX;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('imagejpeg', 0.82));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+       Tabs
+      function switchTab(target) {
+        const isLog = target === 'log';
+        tabLog.setAttribute('aria-selected', String(isLog));
+        tabReel.setAttribute('aria-selected', String(!isLog));
+        panelLog.hidden = !isLog;
+        panelReel.hidden = isLog;
+
+        if (isLog) {
+          stopPlayback();
+        } else {
+          renderReelView();
+        }
+      }
+
+      tabLog.addEventListener('click', () = switchTab('log'));
+      tabReel.addEventListener('click', () = switchTab('reel'));
+      goToLogBtn.addEventListener('click', () = switchTab('log'));
+
+      tripTitleInput.addEventListener('input', () = {
+        state.tripTitle = tripTitleInput.value.trim()  'Family Vacation';
+        saveBestEffort();
+      });
+
+       Photo Selection
+      photoInput.addEventListener('change', async (e) = {
+        const files = Array.from(e.target.files  []);
+        if (!files.length) return;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Processing photos...';
+        formError.hidden = true;
+
+        try {
+          for (const file of files) {
+            const dataUrl = await compressImageFile(file);
+            pendingPhotos.push(dataUrl);
+          }
+          renderPreviewStrip();
+        } catch (err) {
+          formError.textContent = 'One of the selected files could not be loaded as an image.';
+          formError.hidden = false;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Save Memory';
+          photoInput.value = '';
+        }
+      });
+
+      function renderPreviewStrip() {
+        previewStrip.innerHTML = '';
+        if (!pendingPhotos.length) {
+          previewStrip.hidden = true;
+          return;
+        }
+        previewStrip.hidden = false;
+        pendingPhotos.forEach((src, idx) = {
+          const wrap = document.createElement('div');
+          wrap.className = 'preview-thumb';
+
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = 'Selected photo preview';
+
+          const rm = document.createElement('button');
+          rm.type = 'button';
+          rm.className = 'preview-remove';
+          rm.setAttribute('aria-label', 'Remove photo');
+          rm.textContent = '×';
+          rm.addEventListener('click', () = {
+            pendingPhotos.splice(idx, 1);
+            renderPreviewStrip();
+          });
+
+          wrap.appendChild(img);
+          wrap.appendChild(rm);
+          previewStrip.appendChild(wrap);
+        });
+      }
+
+       Form Submit
+      memoryForm.addEventListener('submit', (e) = {
+        e.preventDefault();
+        formError.hidden = true;
+
+        const highlight = highlightInput.value.trim();
+        const author = authorInput.value.trim()  'Family';
+        const date = dateInput.value  todayISO();
+
+        if (!pendingPhotos.length && !highlight) {
+          formError.textContent = 'Please add at least one photo or write a highlight.';
+          formError.hidden = false;
+          return;
+        }
+
+        const newMemory = {
+          id 'mem_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          author,
+          highlight,
+          date,
+          photos [...pendingPhotos],
+          createdAt Date.now(),
+          included true,
+          customCaption null
+        };
+
+        state.memories.push(newMemory);
+        pendingPhotos = [];
+        highlightInput.value = '';
+        renderPreviewStrip();
+        saveBestEffort();
+        renderAuthorChips();
+        renderFeed();
+      });
+
+      function renderAuthorChips() {
+        const names = Array.from(new Set(state.memories.map((m) = m.author).filter(Boolean)));
+        authorChips.innerHTML = '';
+        if (!names.length) {
+          authorChips.hidden = true;
+          return;
+        }
+        authorChips.hidden = false;
+        names.forEach((name) = {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip';
+          btn.textContent = name;
+          btn.addEventListener('click', () = {
+            authorInput.value = name;
+          });
+          authorChips.appendChild(btn);
+        });
+      }
+
+      function renderFeed() {
+        feedGrid.innerHTML = '';
+        if (!state.memories.length) {
+          feedEmpty.hidden = false;
+          feedGrid.hidden = true;
+          return;
+        }
+        feedEmpty.hidden = true;
+        feedGrid.hidden = false;
+
+         Show newest first in the log feed
+        const sorted = [...state.memories].reverse();
+        sorted.forEach((mem) = {
+          const card = document.createElement('article');
+          card.className = 'memory-card';
+
+          if (mem.photos && mem.photos.length) {
+            const img = document.createElement('img');
+            img.className = 'memory-photo';
+            img.src = mem.photos[0];
+            img.alt = mem.highlight  `Photo by ${mem.author}`;
+            card.appendChild(img);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'memory-body';
+
+          const meta = document.createElement('div');
+          meta.className = 'memory-meta';
+          const authorEl = document.createElement('span');
+          authorEl.className = 'memory-author';
+          authorEl.textContent = mem.author;
+          const dateEl = document.createElement('span');
+          dateEl.textContent = formatDisplayDate(mem.date);
+          meta.appendChild(authorEl);
+          meta.appendChild(dateEl);
+          body.appendChild(meta);
+
+          if (mem.highlight) {
+            const p = document.createElement('p');
+            p.className = 'memory-text';
+            p.textContent = mem.highlight;
+            body.appendChild(p);
+          }
+
+          if (mem.photos && mem.photos.length  1) {
+            const extra = document.createElement('span');
+            extra.style.fontSize = '0.78rem';
+            extra.style.color = 'var(--muted)';
+            extra.textContent = `+${mem.photos.length - 1} more photo${mem.photos.length  2  's'  ''} in reel`;
+            body.appendChild(extra);
+          }
+
+          const actions = document.createElement('div');
+          actions.className = 'memory-actions';
+
+          if (pendingDeleteId === mem.id) {
+            const confirmBtn = document.createElement('button');
+            confirmBtn.type = 'button';
+            confirmBtn.className = 'btn btn-accent btn-sm';
+            confirmBtn.textContent = 'Confirm Delete';
+            confirmBtn.addEventListener('click', () = {
+              state.memories = state.memories.filter((m) = m.id !== mem.id);
+              pendingDeleteId = null;
+              saveBestEffort();
+              renderAuthorChips();
+              renderFeed();
+            });
+
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'btn btn-secondary btn-sm';
+            cancelBtn.textContent = 'Cancel';
+            cancelBtn.addEventListener('click', () = {
+              pendingDeleteId = null;
+              renderFeed();
+            });
+
+            actions.appendChild(cancelBtn);
+            actions.appendChild(confirmBtn);
+          } else {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-secondary btn-sm';
+            delBtn.textContent = 'Delete';
+            delBtn.addEventListener('click', () = {
+              pendingDeleteId = mem.id;
+              renderFeed();
+            });
+            actions.appendChild(delBtn);
+          }
+
+          body.appendChild(actions);
+          card.appendChild(body);
+          feedGrid.appendChild(card);
+        });
+      }
+
+       Build Slides for Reel
+      function getReelSlides() {
+        const slides = [];
+        const includedMemories = state.memories.filter((m) = m.included !== false);
+        if (!includedMemories.length) return slides;
+
+        slides.push({
+          type 'title',
+          title state.tripTitle,
+          subtitle 'Family Vacation Highlights'
+        });
+
+        includedMemories.forEach((mem) = {
+          const caption = mem.customCaption !== null  mem.customCaption  mem.highlight;
+          if (mem.photos && mem.photos.length) {
+            mem.photos.forEach((photo) = {
+              slides.push({
+                type 'moment',
+                photo,
+                caption,
+                author mem.author,
+                date formatDisplayDate(mem.date)
+              });
+            });
+          } else {
+            slides.push({
+              type 'moment',
+              photo null,
+              caption,
+              author mem.author,
+              date formatDisplayDate(mem.date)
+            });
+          }
+        });
+
+        slides.push({
+          type 'end',
+          title 'The End',
+          subtitle `${state.tripTitle} • Made with family memories`
+        });
+
+        return slides;
+      }
+
+      function renderReelView() {
+        if (!state.memories.length) {
+          reelEmpty.hidden = false;
+          reelContent.hidden = true;
+          return;
+        }
+        reelEmpty.hidden = true;
+        reelContent.hidden = false;
+
+        slideDurationSelect.value = String(state.slideDuration);
+        transitionSelect.value = state.transition;
+        musicToggleBtn.textContent = state.musicEnabled  'Music On'  'Music Off';
+        musicToggleBtn.setAttribute('aria-pressed', String(state.musicEnabled));
+
+        renderCurateList();
+        const slides = getReelSlides();
+        if (currentSlideIdx = slides.length) currentSlideIdx = 0;
+        renderSlide(currentSlideIdx);
+      }
+
+      function renderSlide(idx) {
+        const slides = getReelSlides();
+        cinemaStage.innerHTML = '';
+
+        if (!slides.length) {
+          const msg = document.createElement('div');
+          msg.className = 'title-card-overlay';
+          msg.innerHTML = 'h2No slides selectedh2pCheck at least one memory below to include it in the movie.p';
+          cinemaStage.appendChild(msg);
+          slideIndicator.textContent = '0  0';
+          progressFill.style.width = '0%';
+          return;
+        }
+
+        const slide = slides[idx];
+        const layer = document.createElement('div');
+        layer.className = 'slide-layer active';
+        if (state.transition === 'ken-burns' && slide.photo) {
+          layer.classList.add('ken-burns');
+        }
+
+        if (slide.type === 'title'  slide.type === 'end') {
+          const overlay = document.createElement('div');
+          overlay.className = 'title-card-overlay';
+          const h2 = document.createElement('h2');
+          h2.textContent = slide.title;
+          const p = document.createElement('p');
+          p.textContent = slide.subtitle;
+          overlay.appendChild(h2);
+          overlay.appendChild(p);
+          layer.appendChild(overlay);
+        } else {
+          if (slide.photo) {
+            const img = document.createElement('img');
+            img.className = 'slide-img';
+            img.src = slide.photo;
+            img.alt = slide.caption  'Trip memory';
+            layer.appendChild(img);
+
+            const scrim = document.createElement('div');
+            scrim.className = 'slide-scrim';
+            layer.appendChild(scrim);
+          }
+
+          const cap = document.createElement('div');
+          cap.className = 'slide-caption';
+          if (!slide.photo) {
+            cap.style.position = 'relative';
+            cap.style.textAlign = 'center';
+            cap.style.maxWidth = '640px';
+          }
+          const meta = document.createElement('div');
+          meta.className = 'slide-meta';
+          meta.textContent = `${slide.author}${slide.date  ' • ' + slide.date  ''}`;
+          cap.appendChild(meta);
+
+          if (slide.caption) {
+            const p = document.createElement('p');
+            p.className = 'slide-text';
+            p.textContent = slide.caption;
+            cap.appendChild(p);
+          }
+          layer.appendChild(cap);
+        }
+
+        cinemaStage.appendChild(layer);
+        slideIndicator.textContent = `${idx + 1}  ${slides.length}`;
+        progressFill.style.width = `${((idx + 1)  slides.length)  100}%`;
+      }
+
+       Playback & Gentle Web Audio Music
+      function startMusic() {
+        if (!state.musicEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext  window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!audioCtx) audioCtx = new AudioCtx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+           Cheerful pentatonic arpeggio notes (C major pentatonic)
+          const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 392.00];
+          stopMusic();
+          musicInterval = setInterval(() = {
+            if (!audioCtx  !isPlaying  !state.musicEnabled) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(notes[noteStep % notes.length], now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.06, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.6);
+            noteStep++;
+          }, 480);
+        } catch (e) {
+           Audio unavailable
+        }
+      }
+
+      function stopMusic() {
+        if (musicInterval) {
+          clearInterval(musicInterval);
+          musicInterval = null;
+        }
+      }
+
+      function startPlayback() {
+        const slides = getReelSlides();
+        if (!slides.length) return;
+        isPlaying = true;
+        playPauseBtn.textContent = 'Pause';
+        startMusic();
+        scheduleNextSlide();
+      }
+
+      function scheduleNextSlide() {
+        clearTimeout(slideTimer);
+        if (!isPlaying) return;
+        slideTimer = setTimeout(() = {
+          const slides = getReelSlides();
+          if (!slides.length) {
+            stopPlayback();
+            return;
+          }
+          if (currentSlideIdx  slides.length - 1) {
+            currentSlideIdx++;
+            renderSlide(currentSlideIdx);
+            scheduleNextSlide();
+          } else {
+            currentSlideIdx = 0;
+            renderSlide(currentSlideIdx);
+            stopPlayback();
+          }
+        }, state.slideDuration);
+      }
+
+      function stopPlayback() {
+        isPlaying = false;
+        clearTimeout(slideTimer);
+        stopMusic();
+        playPauseBtn.textContent = 'Play Movie';
+      }
+
+      playPauseBtn.addEventListener('click', () = {
+        if (isPlaying) {
+          stopPlayback();
+        } else {
+          startPlayback();
+        }
+      });
+
+      prevSlideBtn.addEventListener('click', () = {
+        const slides = getReelSlides();
+        if (!slides.length) return;
+        currentSlideIdx = (currentSlideIdx - 1 + slides.length) % slides.length;
+        renderSlide(currentSlideIdx);
+        if (isPlaying) scheduleNextSlide();
+      });
+
+      nextSlideBtn.addEventListener('click', () = {
+        const slides = getReelSlides();
+        if (!slides.length) return;
+        currentSlideIdx = (currentSlideIdx + 1) % slides.length;
+        renderSlide(currentSlideIdx);
+        if (isPlaying) scheduleNextSlide();
+      });
+
+      musicToggleBtn.addEventListener('click', () = {
+        state.musicEnabled = !state.musicEnabled;
+        musicToggleBtn.textContent = state.musicEnabled  'Music On'  'Music Off';
+        musicToggleBtn.setAttribute('aria-pressed', String(state.musicEnabled));
+        saveBestEffort();
+        if (isPlaying) {
+          if (state.musicEnabled) startMusic();
+          else stopMusic();
+        }
+      });
+
+      tvModeBtn.addEventListener('click', () = {
+        isTvFullscreen = !isTvFullscreen;
+        cinemaCard.classList.toggle('is-tv-fullscreen', isTvFullscreen);
+        tvModeBtn.textContent = isTvFullscreen  'Exit TV Mode'  'TV  Fullscreen';
+
+        if (isTvFullscreen && cinemaCard.requestFullscreen) {
+          cinemaCard.requestFullscreen().catch(() = {});
+        } else if (!isTvFullscreen && document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() = {});
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () = {
+        if (!document.fullscreenElement && isTvFullscreen) {
+          isTvFullscreen = false;
+          cinemaCard.classList.remove('is-tv-fullscreen');
+          tvModeBtn.textContent = 'TV  Fullscreen';
+        }
+      });
+
+       Curate & Modify Reel
+      function renderCurateList() {
+        curateList.innerHTML = '';
+        state.memories.forEach((mem, idx) = {
+          const item = document.createElement('div');
+          item.className = 'curate-item' + (mem.included === false  ' excluded'  '');
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = mem.included !== false;
+          checkbox.setAttribute('aria-label', `Include moment by ${mem.author}`);
+          checkbox.addEventListener('change', () = {
+            mem.included = checkbox.checked;
+            saveBestEffort();
+            renderCurateList();
+            currentSlideIdx = 0;
+            renderSlide(0);
+          });
+
+          let thumb;
+          if (mem.photos && mem.photos.length) {
+            thumb = document.createElement('img');
+            thumb.className = 'curate-thumb';
+            thumb.src = mem.photos[0];
+            thumb.alt = '';
+          } else {
+            thumb = document.createElement('div');
+            thumb.className = 'curate-thumb';
+            thumb.textContent = 'Note';
+          }
+
+          const info = document.createElement('div');
+          info.className = 'curate-info';
+
+          const capInput = document.createElement('input');
+          capInput.type = 'text';
+          capInput.className = 'curate-caption-input';
+          capInput.value = mem.customCaption !== null  mem.customCaption  mem.highlight;
+          capInput.placeholder = 'Add caption for movie...';
+          capInput.addEventListener('input', () = {
+            mem.customCaption = capInput.value;
+            saveBestEffort();
+          });
+
+          const sub = document.createElement('div');
+          sub.className = 'curate-sub';
+          sub.textContent = `${mem.author} • ${formatDisplayDate(mem.date)}`;
+
+          info.appendChild(capInput);
+          info.appendChild(sub);
+
+          const orderBtns = document.createElement('div');
+          orderBtns.className = 'curate-order-btns';
+
+          const upBtn = document.createElement('button');
+          upBtn.type = 'button';
+          upBtn.className = 'icon-btn';
+          upBtn.textContent = '↑';
+          upBtn.disabled = idx === 0;
+          upBtn.setAttribute('aria-label', 'Move up');
+          upBtn.addEventListener('click', () = {
+            const temp = state.memories[idx - 1];
+            state.memories[idx - 1] = state.memories[idx];
+            state.memories[idx] = temp;
+            saveBestEffort();
+            renderCurateList();
+            renderSlide(currentSlideIdx);
+          });
+
+          const downBtn = document.createElement('button');
+          downBtn.type = 'button';
+          downBtn.className = 'icon-btn';
+          downBtn.textContent = '↓';
+          downBtn.disabled = idx === state.memories.length - 1;
+          downBtn.setAttribute('aria-label', 'Move down');
+          downBtn.addEventListener('click', () = {
+            const temp = state.memories[idx + 1];
+            state.memories[idx + 1] = state.memories[idx];
+            state.memories[idx] = temp;
+            saveBestEffort();
+            renderCurateList();
+            renderSlide(currentSlideIdx);
+          });
+
+          orderBtns.appendChild(upBtn);
+          orderBtns.appendChild(downBtn);
+
+          item.appendChild(checkbox);
+          item.appendChild(thumb);
+          item.appendChild(info);
+          item.appendChild(orderBtns);
+          curateList.appendChild(item);
+        });
+      }
+
+      resetOrderBtn.addEventListener('click', () = {
+        state.memories.sort((a, b) = {
+          if (a.date !== b.date) return a.date.localeCompare(b.date);
+          return a.createdAt - b.createdAt;
+        });
+        state.memories.forEach((m) = {
+          m.included = true;
+          m.customCaption = null;
+        });
+        saveBestEffort();
+        renderCurateList();
+        currentSlideIdx = 0;
+        renderSlide(0);
+      });
+
+      slideDurationSelect.addEventListener('change', () = {
+        state.slideDuration = Number(slideDurationSelect.value)  5000;
+        saveBestEffort();
+        if (isPlaying) scheduleNextSlide();
+      });
+
+      transitionSelect.addEventListener('change', () = {
+        state.transition = transitionSelect.value;
+        saveBestEffort();
+        renderSlide(currentSlideIdx);
+      });
+
+       Copy Highlights for Group Text
+      copyRecapBtn.addEventListener('click', async () = {
+        const included = state.memories.filter((m) = m.included !== false);
+        if (!included.length) return;
+        const lines = [`${state.tripTitle} — Highlights`];
+        included.forEach((m) = {
+          const cap = m.customCaption !== null  m.customCaption  m.highlight;
+          lines.push(`• ${m.author} (${formatDisplayDate(m.date)}) ${cap  'Shared a photo'}`);
+        });
+        try {
+          await navigator.clipboard.writeText(lines.join('n'));
+          copyRecapBtn.textContent = 'Copied to Clipboard!';
+          setTimeout(() = {
+            copyRecapBtn.textContent = 'Copy Highlights for Group Text';
+          }, 2200);
+        } catch (e) {
+          exportStatus.hidden = false;
+          exportStatus.textContent = lines.join('n');
+        }
+      });
+
+       Export Video via Canvas + MediaRecorder
+      exportVideoBtn.addEventListener('click', async () = {
+        const slides = getReelSlides();
+        if (!slides.length) return;
+
+        if (typeof MediaRecorder === 'undefined') {
+          exportStatus.hidden = false;
+          exportStatus.textContent = 'Video recording is not supported in this browser. Use TV  Fullscreen with iPhone Screen Recording instead.';
+          return;
+        }
+
+        exportVideoBtn.disabled = true;
+        exportStatus.hidden = false;
+        exportStatus.textContent = 'Preparing movie render...';
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 1280;
+        canvas.height = 720;
+        const ctx = canvas.getContext('2d');
+
+         Preload images
+        const loadedImages = await Promise.all(
+          slides.map((s) = {
+            if (!s.photo) return Promise.resolve(null);
+            return new Promise((res) = {
+              const img = new Image();
+              img.onload = () = res(img);
+              img.onerror = () = res(null);
+              img.src = s.photo;
+            });
+          })
+        );
+
+        const mimeType = MediaRecorder.isTypeSupported('videomp4')
+           'videomp4'
+           MediaRecorder.isTypeSupported('videowebm;codecs=vp9')
+           'videowebm;codecs=vp9'
+           'videowebm';
+
+        const stream = canvas.captureStream(30);
+        const recorder = new MediaRecorder(stream, { mimeType });
+        const chunks = [];
+        recorder.ondataavailable = (e) = {
+          if (e.data && e.data.size  0) chunks.push(e.data);
+        };
+
+        recorder.onstop = () = {
+          const blob = new Blob(chunks, { type mimeType });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const ext = mimeType.includes('mp4')  'mp4'  'webm';
+          a.href = url;
+          a.download = `${state.tripTitle.toLowerCase().replace([^a-z0-9]+g, '-')}-reel.${ext}`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() = URL.revokeObjectURL(url), 5000);
+          exportVideoBtn.disabled = false;
+          exportStatus.textContent = 'Movie video ready! If your browser blocked the download in preview, download the app to save videos directly.';
+        };
+
+        recorder.start();
+
+        const perSlideMs = Math.min(state.slideDuration, 4000);
+        for (let i = 0; i  slides.length; i++) {
+          exportStatus.textContent = `Rendering slide ${i + 1} of ${slides.length}...`;
+          const slide = slides[i];
+          const img = loadedImages[i];
+          const frames = Math.round((perSlideMs  1000)  30);
+
+          for (let f = 0; f  frames; f++) {
+            const progress = f  frames;
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            if (slide.type === 'title'  slide.type === 'end') {
+              ctx.fillStyle = '#ffffff';
+              ctx.textAlign = 'center';
+              ctx.font = 'bold 64px -apple-system, BlinkMacSystemFont, sans-serif';
+              ctx.fillText(slide.title, canvas.width  2, canvas.height  2 - 20);
+              ctx.fillStyle = '#cbd5e1';
+              ctx.font = '32px -apple-system, BlinkMacSystemFont, sans-serif';
+              ctx.fillText(slide.subtitle, canvas.width  2, canvas.height  2 + 40);
+            } else {
+              if (img) {
+                const scale = state.transition === 'ken-burns'  1 + progress  0.06  1;
+                const ratio = Math.max(canvas.width  img.width, canvas.height  img.height)  scale;
+                const dw = img.width  ratio;
+                const dh = img.height  ratio;
+                const dx = (canvas.width - dw)  2;
+                const dy = (canvas.height - dh)  2;
+                ctx.drawImage(img, dx, dy, dw, dh);
+
+                const grad = ctx.createLinearGradient(0, canvas.height  0.45, 0, canvas.height);
+                grad.addColorStop(0, 'rgba(2, 6, 23, 0)');
+                grad.addColorStop(1, 'rgba(2, 6, 23, 0.88)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+              }
+
+              ctx.textAlign = 'left';
+              ctx.fillStyle = '#5eead4';
+              ctx.font = 'bold 26px -apple-system, BlinkMacSystemFont, sans-serif';
+              ctx.fillText(`${slide.author} • ${slide.date}`, 60, canvas.height - 110);
+
+              if (slide.caption) {
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 38px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx.fillText(slide.caption.slice(0, 72), 60, canvas.height - 56);
+              }
+            }
+
+            await new Promise((r) = setTimeout(r, 33));
+          }
+        }
+
+        recorder.stop();
+      });
+
+       Init
+      loadBestEffort();
+      tripTitleInput.value = state.tripTitle;
+      dateInput.value = todayISO();
+      renderAuthorChips();
+      renderFeed();
+    })();
+  script
+body
+html
