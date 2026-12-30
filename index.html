@@ -854,8 +854,130 @@
       clip: rect(0, 0, 0, 0);
       border: 0;
     }
+
+    /* Sync Pill & Modal */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .sync-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sync-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--brand);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .sync-btn.is-connected .sync-dot {
+      background: #10b981;
+    }
+
+    .sync-btn.is-syncing .sync-dot {
+      background: #f59e0b;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: var(--space-6);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: var(--space-3);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      max-height: 220px;
+      white-space: pre;
+      margin: var(--space-2) 0;
+    }
+
+    .setup-details {
+      margin-top: var(--space-4);
+      border-top: 1px solid var(--border);
+      padding-top: var(--space-4);
+    }
+
+    .setup-details summary {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--brand);
+      cursor: pointer;
+    }
+
+    .setup-steps {
+      margin: var(--space-3) 0 0;
+      padding-left: 20px;
+      font-size: 0.85rem;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
   </style>
-</head>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
   <header class="app-header">
     <div class="header-inner">
@@ -873,14 +995,21 @@
         </div>
       </div>
 
-      <nav class="nav-tabs" role="tablist" aria-label="App Views">
-        <button id="tabLog" class="nav-tab" role="tab" aria-selected="true" aria-controls="panelLog" type="button">
-          Log Memories
+      <div class="header-actions">
+        <button id="syncStatusBtn" class="sync-btn" type="button" title="Shared Family Sync">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="syncStatusText">Local Only</span>
         </button>
-        <button id="tabReel" class="nav-tab" role="tab" aria-selected="false" aria-controls="panelReel" type="button">
-          Movie Reel
-        </button>
-      </nav>
+
+        <nav class="nav-tabs" role="tablist" aria-label="App Views">
+          <button id="tabLog" class="nav-tab" role="tab" aria-selected="true" aria-controls="panelLog" type="button">
+            Log Memories
+          </button>
+          <button id="tabReel" class="nav-tab" role="tab" aria-selected="false" aria-controls="panelReel" type="button">
+            Movie Reel
+          </button>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -1028,6 +1157,50 @@
     </section>
   </main>
 
+  <!-- SHARED SYNC MODAL -->
+  <div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="syncModalTitle">Shared Family Sync</h2>
+        <button id="closeSyncModalBtn" class="btn btn-secondary btn-sm" type="button" aria-label="Close">Close</button>
+      </div>
+
+      <p class="helper-note" style="margin-bottom: 16px;">
+        Connect a free Google Apps Script Web App URL so every iPhone in your family uploads to one shared trip reel.
+      </p>
+
+      <div class="field">
+        <label for="syncUrlInput">Sync Web App URL</label>
+        <input id="syncUrlInput" class="input" type="url" placeholder="about:invalid#zPythonSafez">
+      </div>
+
+      <div id="syncModalMsg" class="export-status" style="margin-bottom: 14px;" hidden></div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <button id="saveSyncBtn" class="btn btn-primary btn-sm" type="button">Connect &amp; Sync</button>
+        <button id="syncNowBtn" class="btn btn-secondary btn-sm" type="button" hidden>Sync Now</button>
+        <button id="copyInviteBtn" class="btn btn-secondary btn-sm" type="button" hidden>Copy Family Invite Link</button>
+        <button id="disconnectSyncBtn" class="btn btn-secondary btn-sm" type="button" hidden>Disconnect</button>
+      </div>
+
+      <details class="setup-details">
+        <summary>How to set up free Google Drive + Sheets sync (2 minutes)</summary>
+        <ol class="setup-steps">
+          <li>Go to <strong>script.google.com</strong> on your computer and click <strong>New project</strong>.</li>
+          <li>Delete the placeholder code, paste the script below, and click <strong>Save</strong>.</li>
+          <li>Click <strong>Deploy → New deployment</strong> → select type <strong>Web app</strong>.</li>
+          <li>Set <strong>Who has access</strong> to <strong>Anyone</strong>, click <strong>Deploy</strong>, and authorize access to your Google Drive &amp; Sheets.</li>
+          <li>Copy the <strong>Web app URL</strong>, paste it above, and tap <strong>Connect &amp; Sync</strong>.</li>
+          <li>Tap <strong>Copy Family Invite Link</strong> and text it to your kids—opening that link on their iPhones connects them automatically!</li>
+        </ol>
+        <div style="margin-top: 12px;">
+          <button id="copyScriptBtn" class="btn btn-secondary btn-sm" type="button">Copy Apps Script Code</button>
+          <pre id="appsScriptCode" class="code-box"></pre>
+        </div>
+      </details>
+    </div>
+  </div>
+
   <script>
     (function () {
       const STORAGE_KEY = 'family_vacation_log_v1';
@@ -1038,8 +1211,11 @@
         memories: [], // { id, author, highlight, date, photos: [dataUrl], createdAt, included, customCaption }
         slideDuration: 5000,
         transition: 'ken-burns',
-        musicEnabled: true
+        musicEnabled: true,
+        syncUrl: ''
       };
+
+      let isSyncing = false;
 
       let pendingPhotos = [];
       let pendingDeleteId = null;
@@ -1098,6 +1274,19 @@
       const copyRecapBtn = document.getElementById('copyRecapBtn');
       const exportStatus = document.getElementById('exportStatus');
 
+      const syncStatusBtn = document.getElementById('syncStatusBtn');
+      const syncStatusText = document.getElementById('syncStatusText');
+      const syncModal = document.getElementById('syncModal');
+      const closeSyncModalBtn = document.getElementById('closeSyncModalBtn');
+      const syncUrlInput = document.getElementById('syncUrlInput');
+      const syncModalMsg = document.getElementById('syncModalMsg');
+      const saveSyncBtn = document.getElementById('saveSyncBtn');
+      const syncNowBtn = document.getElementById('syncNowBtn');
+      const copyInviteBtn = document.getElementById('copyInviteBtn');
+      const disconnectSyncBtn = document.getElementById('disconnectSyncBtn');
+      const copyScriptBtn = document.getElementById('copyScriptBtn');
+      const appsScriptCode = document.getElementById('appsScriptCode');
+
       // Helpers
       function todayISO() {
         const d = new Date();
@@ -1132,7 +1321,18 @@
               state.slideDuration = Number(parsed.slideDuration) || 5000;
               state.transition = parsed.transition || 'ken-burns';
               state.musicEnabled = parsed.musicEnabled !== false;
+              state.syncUrl = parsed.syncUrl || '';
             }
+          }
+        } catch (e) {
+          // Ignore
+        }
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const urlSync = params.get('sync');
+          if (urlSync && urlSync.startsWith('https://')) {
+            state.syncUrl = urlSync.trim();
+            saveBestEffort();
           }
         } catch (e) {
           // Ignore
@@ -1188,12 +1388,21 @@
       }
 
       tabLog.addEventListener('click', () => switchTab('log'));
-      tabReel.addEventListener('click', () => switchTab('reel'));
+      tabReel.addEventListener('click', () => {
+        switchTab('reel');
+        if (state.syncUrl) syncWithCloud(false);
+      });
       goToLogBtn.addEventListener('click', () => switchTab('log'));
 
       tripTitleInput.addEventListener('input', () => {
         state.tripTitle = tripTitleInput.value.trim() || 'Family Vacation';
         saveBestEffort();
+      });
+
+      tripTitleInput.addEventListener('change', () => {
+        if (state.syncUrl) {
+          postToCloud({ action: 'setTripTitle', tripTitle: state.tripTitle });
+        }
       });
 
       // Photo Selection
@@ -1284,6 +1493,19 @@
         saveBestEffort();
         renderAuthorChips();
         renderFeed();
+
+        if (state.syncUrl) {
+          postToCloud({ action: 'addMemory', memory: newMemory }).then((res) => {
+            if (res && res.memory) {
+              const idx = state.memories.findIndex((m) => m.id === newMemory.id);
+              if (idx !== -1) {
+                state.memories[idx] = res.memory;
+                saveBestEffort();
+                renderFeed();
+              }
+            }
+          });
+        }
       });
 
       function renderAuthorChips() {
@@ -1373,6 +1595,9 @@
               saveBestEffort();
               renderAuthorChips();
               renderFeed();
+              if (state.syncUrl) {
+                postToCloud({ action: 'deleteMemory', id: mem.id });
+              }
             });
 
             const cancelBtn = document.createElement('button');
@@ -1932,12 +2157,271 @@
         recorder.stop();
       });
 
+      // Shared Family Sync (Google Apps Script)
+      const APPS_SCRIPT_TEMPLATE = `function doGet(e) {
+  var ss = getOrCreateSheet_();
+  var meta = ss.getSheetByName('Meta');
+  var tripTitle = meta.getRange('A1').getValue() || 'Family Vacation';
+  var sheet = ss.getSheetByName('Memories');
+  var rows = sheet.getDataRange().getValues();
+  var memories = [];
+  for (var i = 1; i < rows.length; i++) {
+    var r = rows[i];
+    if (!r[0]) continue;
+    memories.push({
+      id: String(r[0]),
+      author: String(r[1] || 'Family'),
+      highlight: String(r[2] || ''),
+      date: String(r[3] || ''),
+      createdAt: Number(r[4]) || 0,
+      included: r[5] !== false && r[5] !== 'false',
+      customCaption: r[6] === '' ? null : String(r[6]),
+      photos: r[7] ? JSON.parse(r[7]) : []
+    });
+  }
+  return jsonOut_({ ok: true, tripTitle: tripTitle, memories: memories });
+}
+
+function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var ss = getOrCreateSheet_();
+  var sheet = ss.getSheetByName('Memories');
+  var meta = ss.getSheetByName('Meta');
+
+  if (data.action === 'setTripTitle') {
+    meta.getRange('A1').setValue(data.tripTitle || 'Family Vacation');
+    return jsonOut_({ ok: true });
+  }
+
+  if (data.action === 'addMemory' && data.memory) {
+    var m = data.memory;
+    var folder = getOrCreateFolder_();
+    var photoUrls = [];
+    (m.photos || []).forEach(function (p, idx) {
+      if (p.indexOf('data:image') === 0) {
+        var parts = p.split(',');
+        var mime = parts[0].match(/:(.*?);/)[1];
+        var bytes = Utilities.base64Decode(parts[1]);
+        var blob = Utilities.newBlob(bytes, mime, m.id + '_' + idx + '.jpg');
+        var file = folder.createFile(blob);
+        file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+        photoUrls.push('about:invalid#zPythonSafez' + file.getId() + '&sz=w1200');
+      } else {
+        photoUrls.push(p);
+      }
+    });
+    sheet.appendRow([
+      m.id,
+      m.author || 'Family',
+      m.highlight || '',
+      m.date || '',
+      m.createdAt || Date.now(),
+      m.included !== false,
+      m.customCaption === null ? '' : m.customCaption,
+      JSON.stringify(photoUrls)
+    ]);
+    m.photos = photoUrls;
+    return jsonOut_({ ok: true, memory: m });
+  }
+
+  if (data.action === 'deleteMemory' && data.id) {
+    var rows = sheet.getDataRange().getValues();
+    for (var i = rows.length - 1; i >= 1; i--) {
+      if (String(rows[i][0]) === String(data.id)) {
+        sheet.deleteRow(i + 1);
+      }
+    }
+    return jsonOut_({ ok: true });
+  }
+
+  return jsonOut_({ ok: false, error: 'Unknown action' });
+}
+
+function getOrCreateSheet_() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('SHEET_ID');
+  var ss = id ? SpreadsheetApp.openById(id) : null;
+  if (!ss) {
+    ss = SpreadsheetApp.create('Family Vacation Log');
+    props.setProperty('SHEET_ID', ss.getId());
+    var mem = ss.getActiveSheet();
+    mem.setName('Memories');
+    mem.appendRow(['id', 'author', 'highlight', 'date', 'createdAt', 'included', 'customCaption', 'photosJson']);
+    var meta = ss.insertSheet('Meta');
+    meta.getRange('A1').setValue('Family Vacation');
+  }
+  return ss;
+}
+
+function getOrCreateFolder_() {
+  var props = PropertiesService.getScriptProperties();
+  var fid = props.getProperty('FOLDER_ID');
+  try { if (fid) return DriveApp.getFolderById(fid); } catch (e) {}
+  var folder = DriveApp.createFolder('Family Vacation Photos');
+  props.setProperty('FOLDER_ID', folder.getId());
+  return folder;
+}
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+      appsScriptCode.textContent = APPS_SCRIPT_TEMPLATE;
+
+      function updateSyncUI() {
+        const connected = Boolean(state.syncUrl);
+        syncStatusBtn.classList.toggle('is-connected', connected && !isSyncing);
+        syncStatusBtn.classList.toggle('is-syncing', isSyncing);
+
+        if (isSyncing) {
+          syncStatusText.textContent = 'Syncing...';
+        } else if (connected) {
+          syncStatusText.textContent = 'Family Sync On';
+        } else {
+          syncStatusText.textContent = 'Local Only';
+        }
+
+        syncNowBtn.hidden = !connected;
+        copyInviteBtn.hidden = !connected;
+        disconnectSyncBtn.hidden = !connected;
+      }
+
+      async function syncWithCloud(showFeedback) {
+        if (!state.syncUrl) return;
+        isSyncing = true;
+        updateSyncUI();
+        try {
+          const res = await fetch(state.syncUrl, { method: 'GET' });
+          const data = await res.json();
+          if (data && data.ok) {
+            if (data.tripTitle) {
+              state.tripTitle = data.tripTitle;
+              tripTitleInput.value = state.tripTitle;
+            }
+            if (Array.isArray(data.memories)) {
+              const localById = new Map(state.memories.map((m) => [m.id, m]));
+              const merged = data.memories.map((cm) => {
+                const local = localById.get(cm.id);
+                return local
+                  ? { ...cm, included: local.included, customCaption: local.customCaption }
+                  : cm;
+              });
+              state.memories = merged;
+            }
+            saveBestEffort();
+            renderAuthorChips();
+            renderFeed();
+            if (!panelReel.hidden) renderReelView();
+            if (showFeedback) {
+              syncModalMsg.hidden = false;
+              syncModalMsg.textContent = `Synced ${state.memories.length} family memor${state.memories.length === 1 ? 'y' : 'ies'}!`;
+            }
+          }
+        } catch (err) {
+          if (showFeedback) {
+            syncModalMsg.hidden = false;
+            syncModalMsg.textContent = 'Could not reach the sync URL. Check that it is deployed with "Who has access: Anyone".';
+          }
+        } finally {
+          isSyncing = false;
+          updateSyncUI();
+        }
+      }
+
+      async function postToCloud(payload) {
+        if (!state.syncUrl) return null;
+        isSyncing = true;
+        updateSyncUI();
+        try {
+          const res = await fetch(state.syncUrl, {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          });
+          return await res.json();
+        } catch (err) {
+          return null;
+        } finally {
+          isSyncing = false;
+          updateSyncUI();
+        }
+      }
+
+      syncStatusBtn.addEventListener('click', () => {
+        syncUrlInput.value = state.syncUrl || '';
+        syncModalMsg.hidden = true;
+        syncModal.hidden = false;
+      });
+
+      closeSyncModalBtn.addEventListener('click', () => {
+        syncModal.hidden = true;
+      });
+
+      syncModal.addEventListener('click', (e) => {
+        if (e.target === syncModal) syncModal.hidden = true;
+      });
+
+      saveSyncBtn.addEventListener('click', async () => {
+        const url = syncUrlInput.value.trim();
+        if (!url || !url.startsWith('https://')) {
+          syncModalMsg.hidden = false;
+          syncModalMsg.textContent = 'Please paste a valid https:// Google Apps Script Web App URL.';
+          return;
+        }
+        state.syncUrl = url;
+        saveBestEffort();
+        updateSyncUI();
+        await syncWithCloud(true);
+      });
+
+      syncNowBtn.addEventListener('click', () => syncWithCloud(true));
+
+      copyInviteBtn.addEventListener('click', async () => {
+        if (!state.syncUrl) return;
+        const base = window.location.href.split('?')[0].split('#')[0];
+        const inviteUrl = `${base}?sync=${encodeURIComponent(state.syncUrl)}`;
+        try {
+          await navigator.clipboard.writeText(inviteUrl);
+          copyInviteBtn.textContent = 'Invite Link Copied!';
+          setTimeout(() => {
+            copyInviteBtn.textContent = 'Copy Family Invite Link';
+          }, 2200);
+        } catch (e) {
+          syncModalMsg.hidden = false;
+          syncModalMsg.textContent = inviteUrl;
+        }
+      });
+
+      disconnectSyncBtn.addEventListener('click', () => {
+        state.syncUrl = '';
+        syncUrlInput.value = '';
+        saveBestEffort();
+        updateSyncUI();
+        syncModalMsg.hidden = false;
+        syncModalMsg.textContent = 'Disconnected. App is now in Local Only mode.';
+      });
+
+      copyScriptBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(APPS_SCRIPT_TEMPLATE);
+          copyScriptBtn.textContent = 'Copied Code!';
+          setTimeout(() => {
+            copyScriptBtn.textContent = 'Copy Apps Script Code';
+          }, 2200);
+        } catch (e) {
+          // Ignore
+        }
+      });
+
       // Init
       loadBestEffort();
       tripTitleInput.value = state.tripTitle;
       dateInput.value = todayISO();
       renderAuthorChips();
       renderFeed();
+      updateSyncUI();
+      if (state.syncUrl) {
+        syncWithCloud(false);
+      }
     })();
   </script>
 </body>
